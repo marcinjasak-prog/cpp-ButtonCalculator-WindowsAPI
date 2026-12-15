@@ -1,0 +1,49 @@
+# Visual Studio user-specific files & cache
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.opendb
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Compiled C++ artifacts
+*.obj
+*.tlog
+*.lastbuildstate
+*.idb
+*.pdb
+*.pch
+*.res
+*.ilk
+*.exe
+*.dll
+*.lib
+*.exp
+*.ipdb
+*.iobj
+
+# CMake (if added later)
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake

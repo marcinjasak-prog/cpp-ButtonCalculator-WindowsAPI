@@ -1,90 +1,37 @@
-\# Button Calculator (C++ / WinAPI)
+# Button Calculator (C++17 / Win32 Console API)
 
+A modular Windows console calculator written in **C++17** with a custom Win32 Console UI, keyboard-only navigation (arrow keys + `Enter`), user-defined variables (`let`), built-in constants (`π` / `pi`, `e`), and a recursive-descent parser built around tokens and formal grammar rules.
 
+## Features
 
-A keyboard-driven C++ console calculator with a custom WinAPI interface, arrow + `Enter` navigation, variable declarations (`let`), built-in constants (`π` / `pi`, `e`), and a recursive-descent parser built around tokens and grammar rules.
+* **Modular Architecture:** Separated into a grammar-based calculation engine (`CalculatorEngine`), a Win32 console rendering layer (`ConsoleUI`), and an application controller (`main`).
+* **Token & Grammar-Based Evaluation:**
+  * Splits input into a stream of tokens (`Token_stream`) and evaluates expressions using recursive descent (`statement` -> `expression` -> `term` -> `primary`).
+  * Preserves standard operator precedence and parentheses — e.g., `2 + 2 * 2` evaluates `2 * 2 = 4` first and yields `6` (not `8`), whereas `(2 + 2) * 2` yields `8`.
+* **Variables & Built-In Constants:**
+  * Pre-populates `pi` (rendered as `π` in the UI) and `e` in the symbol table (`var_table`).
+  * Supports runtime variable declarations with `let` (e.g., `let x = 5`, `let y = 2 * x + 3`, `π + e * (x - y)`).
+  * Includes a compact 3-row alphabet keypad (`a`–`z`, excluding reserved `e` and `q`) so multi-letter variable names can be entered without typing on the physical keyboard.
+  * Prevents accidental redeclaration of an existing variable name within the same session.
+* **Custom Console Environment & Controls:**
+  * Fixed console window dimensions (`96x57`) with disabled resizing, disabled mouse/QuickEdit input, UTF-8 box-drawing frames, and hidden cursor during operation.
+  * Special control buttons navigated with **arrow keys** and triggered with **`Enter`**:
+    * `let` — inserts `let ` to begin a new variable declaration.
+    * `<-` — deletes the last character from the `EXPRESSION` buffer.
+    * `CLR` — clears the entire `EXPRESSION` buffer.
+    * `EVAL` — parses and evaluates the expression, displaying the output in `RESULT` and diagnostics in `STATUS`.
+    * `QUIT` — restores default console attributes, clears the screen, and exits cleanly.
 
+## Inspiration & Reference Material
 
+This project is inspired by the calculator implementation in **Bjarne Stroustrup's** *Programming: Principles and Practice Using C++* (2nd ed., Section 7.8.3 "Predefined names" and Chapters 6–7). Original reference source files from the book (`Bjarne_Stroustrup_PPP_calculator.cpp` and `std_lib_facilities.h`) are included in `docs/Bjarne Stroustrup PPP calculator/`.
 
-\## Inspiration and Reference Material
+## Screenshots
 
+### Console Calculator Interface
 
+![Console Calculator](docs/graphics/calculator.png)
 
-The project is inspired by the calculator example in \*\*Bjarne Stroustrup's\*\* \*Programming: Principles and Practice Using C++\* (2nd ed., Section 7.8.3 "Predefined names" and Chapters 6–7). Reference files from the book are kept in `docs/Bjarne Stroustrup PPP calculator/` (`Bjarne\_Stroustrup\_PPP\_calculator.cpp` and `std\_lib\_facilities.h`), while UI and book screenshots live in `docs/graphics/`.
+### Reference Book (*Programming: Principles and Practice Using C++*)
 
-
-
-| Console Calculator | Reference Book |
-
-| :---: | :---: |
-
-| !\[Console Calculator](docs/graphics/calculator.png) | !\[Programming: Principles and Practice Using C++](docs/graphics/PPP%20B.Stroustrup.png) |
-
-
-
-\## How the Engine Works (Tokens and Grammar)
-
-
-
-Instead of evaluating expressions left-to-right without precedence, `CalculatorEngine` splits input into \*\*tokens\*\* (`Token\_stream`) and parses them according to a grammar hierarchy:
-
-
-
-\* \*\*`statement`\*\* — handles variable declarations (`let`) or delegates to `expression`.
-
-\* \*\*`expression`\*\* — handles addition (`+`) and subtraction (`-`).
-
-\* \*\*`term`\*\* — binds tighter than `expression` and handles multiplication (`\*`), division (`/`), and modulo (`%`).
-
-\* \*\*`primary`\*\* — has the highest precedence: handles numeric literals, variable/constant names, unary `+` / `-`, and parenthesized subexpressions `(...)`.
-
-
-
-This preserves standard operator precedence and parentheses:
-
-
-
-\* `2 + 2 \* 2` evaluates `2 \* 2 = 4` first and then `2 + 4 = 6` (not `8`).
-
-\* `(2 + 2) \* 2` evaluates the parenthesized sum first and yields `8`.
-
-
-
-\## Variables and Constants
-
-
-
-\* \*\*Built-in constants:\*\* initializes `pi` (rendered as `π` in the UI) and `e` in the variable table.
-
-\* \*\*Variable declarations (`let`):\*\* defines a new variable initialized with an expression, for example:
-
-&#x20; \* `let x = 5` -> `EVAL`
-
-&#x20; \* `let y = 2 \* x + 3` -> `EVAL`
-
-&#x20; \* `π + e \* (x - y)` -> `EVAL`
-
-\* \*\*Letter keypad:\*\* compact lower rows let you build variable names directly with arrow keys and `Enter`.
-
-\* \*\*Single declaration per name:\*\* `var\_table` prevents declaring the same variable name twice during a session.
-
-
-
-\## Controls and Special Buttons
-
-
-
-Navigation uses \*\*arrow keys\*\* (`Left`, `Right`, `Up`, `Down`) and \*\*`Enter`\*\* (mouse input is disabled):
-
-
-
-\* \*\*`let`\*\* — inserts `let ` to start a variable declaration.
-
-\* \*\*`<-`\*\* — deletes the last character from the current `EXPRESSION` buffer.
-
-\* \*\*`CLR`\*\* — clears the entire `EXPRESSION` buffer.
-
-\* \*\*`EVAL`\*\* — parses and evaluates the current expression, updating `RESULT` and `STATUS`.
-
-\* \*\*`QUIT`\*\* — restores default console settings, clears the screen, and exits the application.
-
+![Programming: Principles and Practice Using C++](docs/graphics/PPP%20B.Stroustrup.png)
